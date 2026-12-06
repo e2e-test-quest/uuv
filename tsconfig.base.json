@@ -2,8 +2,8 @@
   "compilerOptions": {
     "target": "ES2022",
     "lib": ["ES2022", "DOM", "dom.iterable"],
-    "module": "CommonJS",
-    "moduleResolution": "Node",
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
     "resolveJsonModule": true,
     "allowJs": true,
     "checkJs": true,
@@ -17,23 +17,7 @@
     "strict": true,
     "noImplicitAny": false,
     "skipLibCheck": true,
-    "paths": {
-      "@uuv/a11y": ["packages/a11y/src/index.ts"],
-      "@uuv/runner-commons": ["packages/runner-commons/src/index.ts"],
-      "@uuv/runner-commons/runner/event": [
-        "packages/runner-commons/src/runner/event/index.ts"
-      ],
-      "@uuv/runner-commons/runner/utils": [
-        "packages/runner-commons/src/runner/utils.ts"
-      ],
-      "@uuv/runner-commons/test": [
-        "packages/runner-commons/src/tests/index.ts"
-      ],
-      "@uuv/runner-cypress": ["packages/runner-cypress/src/index.ts"],
-      "@uuv/runner-playwright": ["packages/runner-playwright/src/index.ts"],
-      "@uuv/assistant": ["packages/assistant/src/index.ts"],
-      "@uuv/dictionary": ["packages/dictionary/src/index.ts"]
-    }
+    "customConditions": ["development"]
   },
   "exclude": ["node_modules", "tmp", "**/dist/**.*"]
 }

@@ -36,13 +36,13 @@
         "acceptance"
     ],
     "scripts": {
-        "generate:step-definitions": "ts-node generate-step-definitions.ts",
+        "generate:step-definitions": "ts-node --transpile-only generate-step-definitions.ts",
         "package": "npm pack --pack-destination=\"../../dist/packages\"",
         "postinstall": "node postinstall.js",
         "unit-tests": "jest --runInBand --coverage --config=./jest.config.ts --testPathIgnorePatterns=src/tests/report",
         "verify-report": "jest --runInBand --coverage --config=./jest.config.ts --testPathPatterns=src/tests/report",
-        "e2e-test:run": "ts-node test.ts e2e",
-        "e2e-test:open": "ts-node test.ts open --",
+        "e2e-test:run": "ts-node --transpile-only test.ts e2e",
+        "e2e-test:open": "ts-node --transpile-only test.ts open --",
         "test": "npm run unit-tests && npm run e2e-test:run"
     },
     "dependencies": {

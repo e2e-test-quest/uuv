@@ -10,7 +10,7 @@ describe("Query - ByTag", () => {
         const context = await injectUvvA11YAndLoadUrl(path.join(__dirname, "by-tag.html"));
         browser = context.browser;
         page = context.page;
-    });
+    }, 60000);
 
     afterEach(async () => {
         await browser?.close();

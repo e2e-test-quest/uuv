@@ -53,29 +53,32 @@
     ],
     "exports": {
         ".": {
+            "development": "./src/index.ts",
             "types": "./dist/index.d.ts",
             "import": "./dist/index.js",
-            "require": "./dist/index.js"
-        },
-        "./wording/web": {
-            "types": "./dist/assets/i18n/web/index.d.ts",
-            "import": "./dist/assets/i18n/web/index.js",
-            "require": "./dist/assets/i18n/web/index.js"
-        },
-        "./wording/web/en": {
-            "types": "./dist/assets/i18n/web/en/index.d.ts",
-            "import": "./dist/assets/i18n/web/en/index.js",
-            "require": "./dist/assets/i18n/web/en/index.js"
+            "require": "./dist/index.js",
+            "default": "./dist/index.js"
         },
         "./runner/event": {
+            "development": "./src/runner/event/index.ts",
             "types": "./dist/runner/event/index.d.ts",
             "import": "./dist/runner/event/index.js",
-            "require": "./dist/runner/event/index.js"
+            "require": "./dist/runner/event/index.js",
+            "default": "./dist/runner/event/index.js"
         },
         "./runner/utils": {
+            "development": "./src/runner/utils.ts",
             "types": "./dist/runner/utils.d.ts",
             "import": "./dist/runner/utils.js",
-            "require": "./dist/runner/utils.js"
+            "require": "./dist/runner/utils.js",
+            "default": "./dist/runner/utils.js"
+        },
+        "./test": {
+            "development": "./src/tests/index.ts",
+            "types": "./dist/tests/index.d.ts",
+            "import": "./dist/tests/index.js",
+            "require": "./dist/tests/index.js",
+            "default": "./dist/tests/index.js"
         }
     },
     "dependencies": {

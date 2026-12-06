@@ -1,7 +1,7 @@
 {
     "compilerOptions": {
         "module": "ESNext", // or "Node16"/"NodeNext"
-        "moduleResolution": "Bundler" // or "NodeNext" if module is "NodeNext"
+        "moduleResolution": "nodenext" // or "NodeNext" if module is "NodeNext"
     },
     "files": [],
     "include": [".nuxt/nuxt.d.ts"],

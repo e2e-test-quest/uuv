@@ -4554,7 +4554,7 @@ dependencies = [
 
 [[package]]
 name = "uuv-assistant-desktop"
-version = "1.21.0"
+version = "1.22.0"
 dependencies = [
  "serde",
  "serde_json",
