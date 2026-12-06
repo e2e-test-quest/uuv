@@ -36,13 +36,13 @@
         "acceptance"
     ],
     "scripts": {
-        "generate:step-definitions": "ts-node generate-step-definitions.ts",
+        "generate:step-definitions": "ts-node --transpile-only generate-step-definitions.ts",
         "package": "npm pack --pack-destination=\"../../dist/packages\"",
         "postinstall": "node postinstall.js",
         "unit-tests": "jest --runInBand --coverage --config=./jest.config.ts --testPathIgnorePatterns=src/tests/report",
         "verify-report": "jest --runInBand --coverage --config=./jest.config.ts --testPathPatterns=src/tests/report",
-        "e2e-test:run": "ts-node test.ts e2e",
-        "e2e-test:open": "ts-node test.ts open",
+        "e2e-test:run": "ts-node --transpile-only test.ts e2e",
+        "e2e-test:open": "ts-node --transpile-only test.ts open",
         "test": "npm run unit-tests && npm run e2e-test:run",
         "lint": "eslint -c .eslintrc.js"
     },
@@ -54,7 +54,7 @@
         "@uuv/runner-commons": "2.92.0",
         "axe-core": "4.14.0",
         "chai-subset": "^1.6.0",
-        "cypress": "16.2.1",
+        "cypress": "16.5.0",
         "cypress-on-fix": "^1.1.0",
         "cypress-real-events": "^1.10.0",
         "dom-accessibility-api": "^0.7.0",

@@ -1,4 +1,4 @@
-FROM node:22.22.2-bookworm-slim AS base
+FROM node:26.14.0-trixie AS base
 
 ENV PROJECT_WORKSPACE="/workspace"
 ADD uuv-command-builder.sh /
@@ -22,14 +22,12 @@ RUN apt-get update && \
 FROM base AS chrome
 RUN apt-get update && \
     apt-get -y install --no-install-recommends \
-        libgtk2.0-0 \
-        libgtk-3-0 \
+        libgtk-3-0t64 \
         libgbm-dev \
         libnotify-dev \
-        libgconf-2-4 \
         libnss3 \
         libxss1 \
-        libasound2 \
+        libasound2t64 \
         libxtst6 \
         xauth \
         xvfb \

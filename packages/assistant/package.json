@@ -57,13 +57,14 @@
         "path": false
     },
     "dependencies": {
+        "@ant-design/cssinjs": "^1.24.0",
         "@ant-design/icons": "^5.0.1",
         "@codemirror/legacy-modes": "^6.4.0",
         "@codemirror/view": "^6.26.3",
         "@uiw/codemirror-theme-github": "^4.22.1",
         "@uiw/react-codemirror": "^4.22.1",
         "@uuv/dictionary": "0.26.0",
-        "antd": "5.27.4",
+        "antd": "^6.7.0",
         "dom-accessibility-api": "0.7.1",
         "figlet": "1.11.4",
         "playwright-chromium": "1.64.1",
@@ -122,14 +123,18 @@
     "types": "./dist/src/index.d.ts",
     "exports": {
         ".": {
+            "development": "./src/index.ts",
             "require": "./dist/src/index.js",
             "types": "./dist/src/index.d.ts",
-            "import": "./dist/src/index.js"
+            "import": "./dist/src/index.js",
+            "default": "./dist/index.js"
         },
         "./launcher": {
+            "development": "./launcher/index.ts",
             "require": "./dist/launcher/index.js",
             "types": "./dist/launcher/index.d.ts",
-            "import": "./dist/launcher/index.js"
+            "import": "./dist/launcher/index.js",
+            "default": "./dist/launcher/index.js"
         }
     },
     "funding": {
