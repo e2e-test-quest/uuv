@@ -41,7 +41,7 @@
         "@commitlint/config-nx-scopes": "^19.0.0",
         "@google/semantic-release-replace-plugin": "1.2.0",
         "@jnxplus/nx-gradle": "2.3.0",
-        "@nuxt/schema": "3.21.6",
+        "@nuxt/schema": "4.6.4",
         "@nx-tools/nx-container": "7.3.0",
         "@nx/eslint": "23.3.2",
         "@nx/eslint-plugin": "23.3.2",
@@ -73,7 +73,7 @@
     "overrides": {
         "lodash": "~4.18.0",
         "@nuxt/kit": "3.21.6",
-        "@nuxt/schema": "3.21.6",
+        "@nuxt/schema": "4.6.4",
         "citty": "0.2.2",
         "webpack": "5.105.4"
     },
