@@ -39,13 +39,6 @@
     },
     "plugins": [
         {
-            "plugin": "@nx/nuxt/plugin",
-            "options": {
-                "buildTargetName": "build",
-                "serveTargetName": "serve"
-            }
-        },
-        {
             "plugin": "@nx/eslint/plugin",
             "options": {
                 "targetName": "lint"

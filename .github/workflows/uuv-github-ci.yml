@@ -40,7 +40,7 @@ jobs:
           node-version: ${{env.NODE_VERSION}}
           python-version: ${{env.PYTHON_VERSION}}
           target: "build"
-          exclude: "assistant-desktop,docker-images,runner-flutter,intellij-plugin,a11y-dashboard"
+          exclude: "assistant-desktop,docker-images,runner-flutter,intellij-plugin"
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
         with:
@@ -60,7 +60,6 @@ jobs:
             packages/assistant/build
             packages/a11y/dist
             packages/a11y/bundle
-            packages/a11y-dashboard/.output
       - name: Upload docs artifact
         uses: actions/upload-pages-artifact@v3
         with:
@@ -175,7 +174,7 @@ jobs:
       - run: npm ci
         shell: bash
       - name: Build images
-        run: npx nx run-many --target=docker:build --exclude=a11y-dashboard
+        run: npx nx run-many --target=docker:build
 
   unit-tests:
     runs-on: ubuntu-22.04
@@ -390,7 +389,6 @@ jobs:
 #            packages/runner-cypress/node_modules
 #            packages/runner-playwright/node_modules
 #            packages/vscode-extension/node_modules
-#            packages/a11y-dashboard/node_modules
 #      - name: Download build artifact
 #        uses: actions/download-artifact@v4
 #        with:
