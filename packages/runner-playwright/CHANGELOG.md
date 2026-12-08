@@ -1,3 +1,11 @@
+# [3.82.0](https://github.com/e2e-test-quest/uuv/compare/runner-playwright-v3.81.0...runner-playwright-v3.82.0) (2026-12-08)
+
+
+### Features
+
+* migrate to node 26 ([1da1e70](https://github.com/e2e-test-quest/uuv/commit/1da1e7081b4e6bc2f2d4827643789f8bc8f0c1f6))
+* remove a11y-dashboard package ([65ee93c](https://github.com/e2e-test-quest/uuv/commit/65ee93c5beb3267c3caf8697936cdabd67e12dc2))
+
 # [3.81.0](https://github.com/e2e-test-quest/uuv/compare/runner-playwright-v3.80.0...runner-playwright-v3.81.0) (2026-11-09)
 
 
