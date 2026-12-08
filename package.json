@@ -39,7 +39,7 @@
         "@commitlint/cli": "^19.0.0",
         "@commitlint/config-conventional": "^19.0.0",
         "@commitlint/config-nx-scopes": "^19.0.0",
-        "@google/semantic-release-replace-plugin": "1.2.0",
+        "semantic-release-replace-plugin": "1.2.1",
         "@jnxplus/nx-gradle": "2.3.0",
         "@nx-tools/nx-container": "7.3.0",
         "@nx/eslint": "23.3.2",
