@@ -107,6 +107,7 @@ export class UUVCliHelper {
     }
 
     static stopIpcServer (ipcServerProcess: cp.ChildProcess) {
+        console.debug("Stopping UUV Server");
         return ipcServerProcess.kill();
     }
 }

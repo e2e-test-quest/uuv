@@ -1,4 +1,4 @@
-import { UUVCliOptions, UUVCliRunner, Common } from "@uuv/runner-commons";
+import { UUVCliOptions, UUVCliRunner, Common, FAILED_ERROR_MESSAGE } from "@uuv/runner-commons";
 import fs from "fs";
 import path from "path";
 import chalk from "chalk";
@@ -15,13 +15,12 @@ export class UUVCliCypressRunner implements UUVCliRunner {
     private CYPRESS_JUNIT_REPORT!: string[];
     private CUCUMBER_MESSAGES_FILE!: string;
 
-    constructor(
-        public projectDir
-    ) {}
+    constructor(public projectDir) {}
 
     getCurrentVersion(): string {
         const pJsonStr = fs.readFileSync(`${__dirname}/../../package.json`, {
-            encoding: "utf8", flag: "r"
+            encoding: "utf8",
+            flag: "r",
         });
         return JSON.parse(pJsonStr).version;
     }
@@ -46,14 +45,14 @@ export class UUVCliCypressRunner implements UUVCliRunner {
             browser: options.browser,
             expose: {
                 uuvOptions: options,
-                ...options.extraArgs
-            }
+                ...options.extraArgs,
+            },
         };
 
         if (options.report?.junit.enabled) {
             cypressOptions.reporter = "junit";
             cypressOptions.reporterOptions = {
-                mochaFile: "reports/e2e/junit-report-[hash].xml"
+                mochaFile: "reports/e2e/junit-report-[hash].xml",
             };
         }
 
@@ -64,7 +63,7 @@ export class UUVCliCypressRunner implements UUVCliRunner {
         // Running Tests
         return this.getCypress()
             .run(cypressOptions)
-            .then(async (result) => {
+            .then(async result => {
                 if (options.report?.junit.enabled) {
                     await this.mergeJunitReport(this.CYPRESS_JUNIT_REPORT, options.report.junit.outputFile);
                 }
@@ -76,16 +75,17 @@ export class UUVCliCypressRunner implements UUVCliRunner {
                 }
                 if ("totalFailed" in result) {
                     console.log(`Status ${result.totalFailed ? chalk.red("failed") : chalk.green("success")}`);
-                    this.terminateProcess(result.totalFailed === 0 ? 0 : 2);
+                    if (result.totalFailed !== 0) {
+                        throw new Error(FAILED_ERROR_MESSAGE);
+                    }
                 }
-                this.terminateProcess(0);
             })
-            .catch(async (err) => {
+            .catch(async err => {
                 console.error(chalk.red(err));
                 if (options.report?.junit.enabled) {
                     await this.mergeJunitReport(this.CYPRESS_JUNIT_REPORT, options.report.junit.outputFile);
                 }
-                this.terminateProcess(2);
+                throw new Error(FAILED_ERROR_MESSAGE);
             });
     }
 
@@ -94,7 +94,7 @@ export class UUVCliCypressRunner implements UUVCliRunner {
             project: this.projectDir,
             expose: {
                 uuvOptions: options,
-                ...options.extraArgs
+                ...options.extraArgs,
             },
         } as Partial<CypressCommandLine.CypressRunOptions> & { expose: any });
     }
@@ -113,10 +113,6 @@ export class UUVCliCypressRunner implements UUVCliRunner {
         if (!fs.existsSync(this.JSON_REPORT_DIR)) {
             fs.mkdirSync(this.JSON_REPORT_DIR, { recursive: true });
         }
-    }
-
-    private terminateProcess(exitCode) {
-        process.exit(exitCode);
     }
 
     private async mergeJunitReport(inputFiles: string[], outputFile: string) {

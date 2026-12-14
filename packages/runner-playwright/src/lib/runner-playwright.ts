@@ -11,7 +11,7 @@
  * understanding English or French.
  */
 
-import { UUVCliOptions, UUVCliRunner } from "@uuv/runner-commons";
+import { FAILED_ERROR_MESSAGE, UUVCliOptions, UUVCliRunner } from "@uuv/runner-commons";
 import fs from "fs";
 import chalk from "chalk";
 import { GeneratedReportType } from "../reporter/uuv-playwright-reporter-helper";
@@ -41,7 +41,7 @@ export class UUVCliPlaywrightRunner implements UUVCliRunner {
         } catch (e) {
             console.warn(chalk.redBright("An error occured during preprocessor, please be sure to use existing step definitions"));
             if (options.command === "e2e") {
-                process.exit(1);
+                throw new Error(FAILED_ERROR_MESSAGE);
             }
         }
         this.setEnvironmentVariables(options);
@@ -71,11 +71,11 @@ export class UUVCliPlaywrightRunner implements UUVCliRunner {
         process.on("exit", () => this.cleanup(this.watchProcess));
         process.on("SIGINT", () => {
             this.cleanup(this.watchProcess);
-            process.exit();
+            throw new Error(FAILED_ERROR_MESSAGE);
         });
         process.on("SIGTERM", () => {
             this.cleanup(this.watchProcess);
-            process.exit();
+            throw new Error(FAILED_ERROR_MESSAGE);
         });
         process.on("uncaughtException", (err) => {
             this.cleanup(this.watchProcess);
@@ -110,7 +110,7 @@ export class UUVCliPlaywrightRunner implements UUVCliRunner {
 
             this.executeSystemCommand(command);
         } catch (err) {
-            process.exit(2);
+            throw new Error(FAILED_ERROR_MESSAGE);
         }
     }
 

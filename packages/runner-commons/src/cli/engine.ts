@@ -10,6 +10,7 @@ export class UUVCliEngine {
 
     async execute() {
         let ipcServerProcess;
+        let hasFailed = false;
         try {
             UUVCliHelper.printBanner(this.runner.name, this.runner.getCurrentVersion());
 
@@ -42,11 +43,12 @@ export class UUVCliEngine {
             console.info(`UUV command ${options.command} executed`);
         } catch (e) {
             console.error(chalk.red(e));
-            process.exit(1);
+            hasFailed = true;
         } finally {
             if (ipcServerProcess) {
                 UUVCliHelper.stopIpcServer(ipcServerProcess);
             }
+            process.exit(hasFailed ? 1 : 0);
         }
     }
 
