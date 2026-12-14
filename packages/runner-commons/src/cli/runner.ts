@@ -1,5 +1,7 @@
 import { UUVCliOptions } from "./options";
 
+export const FAILED_ERROR_MESSAGE = "UUV execution failed";
+
 export interface UUVCliRunner {
     /**
      * Runner name e.g: Cypress, Playwright
