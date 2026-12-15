@@ -1,3 +1,10 @@
+## [0.27.1](https://github.com/e2e-test-quest/uuv/compare/dictionary-v0.27.0...dictionary-v0.27.1) (2026-12-15)
+
+
+### Bug Fixes
+
+* **assistant:** remove useless @ant-design/cssinjs ([52d4cae](https://github.com/e2e-test-quest/uuv/commit/52d4caea8d52a468e16ea88c6150d29018cc52c4))
+
 # [0.27.0](https://github.com/e2e-test-quest/uuv/compare/dictionary-v0.26.0...dictionary-v0.27.0) (2026-12-08)
 
 
