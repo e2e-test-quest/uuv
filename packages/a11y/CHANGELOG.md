@@ -1,3 +1,10 @@
+# [1.0.0-beta.117](https://github.com/e2e-test-quest/uuv/compare/a11y-v1.0.0-beta.116...a11y-v1.0.0-beta.117) (2026-12-15)
+
+
+### Bug Fixes
+
+* **assistant:** remove useless @ant-design/cssinjs ([52d4cae](https://github.com/e2e-test-quest/uuv/commit/52d4caea8d52a468e16ea88c6150d29018cc52c4))
+
 # [1.0.0-beta.116](https://github.com/e2e-test-quest/uuv/compare/a11y-v1.0.0-beta.115...a11y-v1.0.0-beta.116) (2026-12-08)
 
 
