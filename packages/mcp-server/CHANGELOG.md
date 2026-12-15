@@ -1,3 +1,12 @@
+## [0.32.1](https://github.com/e2e-test-quest/uuv/compare/mcp-server-v0.32.0...mcp-server-v0.32.1) (2026-12-15)
+
+
+### Bug Fixes
+
+* **assistant:** remove useless @ant-design/cssinjs ([52d4cae](https://github.com/e2e-test-quest/uuv/commit/52d4caea8d52a468e16ea88c6150d29018cc52c4))
+* close properly ipc server, [#1619](https://github.com/e2e-test-quest/uuv/issues/1619) ([bba21e8](https://github.com/e2e-test-quest/uuv/commit/bba21e8afbabb812d298728069b66b06b2279b42))
+* **mcp-server:** fix @uuv/mcp-server image workflow ([d213659](https://github.com/e2e-test-quest/uuv/commit/d2136597ce93e1aed655b67f693b0e9ed7c8d010))
+
 # [0.32.0](https://github.com/e2e-test-quest/uuv/compare/mcp-server-v0.31.0...mcp-server-v0.32.0) (2026-12-08)
 
 
