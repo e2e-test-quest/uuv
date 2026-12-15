@@ -1,3 +1,11 @@
+## [2.99.1](https://github.com/e2e-test-quest/uuv/compare/runner-cypress-v2.99.0...runner-cypress-v2.99.1) (2026-12-15)
+
+
+### Bug Fixes
+
+* **assistant:** remove useless @ant-design/cssinjs ([52d4cae](https://github.com/e2e-test-quest/uuv/commit/52d4caea8d52a468e16ea88c6150d29018cc52c4))
+* close properly ipc server, [#1619](https://github.com/e2e-test-quest/uuv/issues/1619) ([bba21e8](https://github.com/e2e-test-quest/uuv/commit/bba21e8afbabb812d298728069b66b06b2279b42))
+
 # [2.99.0](https://github.com/e2e-test-quest/uuv/compare/runner-cypress-v2.98.0...runner-cypress-v2.99.0) (2026-12-08)
 
 
